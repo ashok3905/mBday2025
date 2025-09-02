@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Meghana ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            animation: fadeInDown 2s ease-out;
+        }
+
+        .main-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #2c1810;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .name-highlight {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes shimmer {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(45deg); }
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #5a5a5a;
+            margin-bottom: 40px;
+            animation: fadeIn 3s ease-out;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+        }
+
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            animation: slideInUp 2s ease-out 0.5s both;
+            position: relative;
+        }
+
+        .birthday-message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+
+        .memory-lane {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: slideInLeft 2s ease-out 1s both;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .memory-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .timeline-item {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border-left: 4px solid #ffd700;
+            text-align: left;
+        }
+
+        .timeline-year {
+            font-weight: 600;
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .photo-gallery {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px;
+            border-radius: 25px;
+            margin: 40px 0;
+            animation: slideInRight 2s ease-out 1.5s both;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            text-align: center;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            font-weight: 700;
+        }
+
+        .photo-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 25px;
+            display: inline-block;
+            margin: 20px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .photo-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.1) rotateY(10deg) rotateX(5deg);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0, #fd79a8);
+        }
+
+        .photo-placeholder:hover::before {
+            transform: translateX(100%);
+        }
+
+        .photo-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #333;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .photo-placeholder:hover .photo-text {
+            color: #2d3436;
+            transform: translate(-50%, -50%) scale(1.1);
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+
+        .music-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 40px;
+            border-radius: 25px;
+            margin: 40px 0;
+            text-align: center;
+            animation: bounceIn 2s ease-out 2s both;
+            box-shadow: 0 20px 40px rgba(255, 154, 158, 0.3);
+        }
+
+        .music-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .music-note {
+            font-size: 3rem;
+            color: #ff6b6b;
+            animation: musicFloat 3s ease-in-out infinite;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        @keyframes musicFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .special-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            animation: slideInLeft 2s ease-out 1s both;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+        }
+
+        .age-celebration {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            animation: bounceIn 2s ease-out 1.5s both;
+        }
+
+        .age-number {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 70%; animation-delay: 0.5s; }
+        .heart:nth-child(5) { left: 80%; animation-delay: 1.5s; }
+        .heart:nth-child(6) { left: 90%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .birthday-cake {
+            text-align: center;
+            font-size: 5rem;
+            margin: 40px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .wishes-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 50px;
+            border-radius: 25px;
+            margin: 40px 0;
+            animation: slideInRight 2s ease-out 2s both;
+            box-shadow: 0 20px 40px rgba(252, 182, 159, 0.3);
+        }
+
+        .wishes-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .wish-item {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .wish-item:last-child {
+            border-bottom: none;
+        }
+
+        .sparkle {
+            display: inline-block;
+            color: #ffd700;
+            animation: sparkle 2s ease-in-out infinite;
+            margin: 0 5px;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .footer-message {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            animation: fadeInUp 2s ease-out 2.5s both;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #667eea;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes bounceIn {
+            from { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.1); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .birthday-card, .wishes-section {
+                padding: 30px 20px;
+            }
+            
+            .special-message {
+                padding: 25px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Interactive hover effects */
+        .birthday-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+
+        .special-message:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title">Happy Birthday <span class="name-highlight">Meghana</span>!</h1>
+            <p class="subtitle">September 3rd, 2005 <span class="sparkle">✨</span> A special day for a special person <span class="sparkle">✨</span></p>
+        </header>
+
+        <div class="birthday-card">
+            <div class="birthday-cake">🎂</div>
+            <div class="birthday-message">
+                Today marks another beautiful year of your incredible journey through life. 
+                Your presence brings light and joy wherever you go, and today we celebrate 
+                the amazing person you are.
+            </div>
+        </div>
+
+        <div class="age-celebration">
+            <p style="font-size: 1.4rem; color: #555; margin-bottom: 10px;">Celebrating</p>
+            <div class="age-number">20</div>
+            <p style="font-size: 1.4rem; color: #555;">Amazing Years!</p>
+        </div>
+
+        <div class="memory-lane">
+            <div class="memory-title">💫 Our Journey Through Time 💫</div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2016 - 7th Class</div>
+                <p>The beginning of a beautiful story. From the moment I first saw your smile in our classroom, I knew there was something special about you. Your kindness and grace caught my attention, and my heart hasn't looked away since.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2017-2019 - School Days</div>
+                <p>Watching you grow, excel in your studies, and spread joy to everyone around you. Every shared moment in the hallways, every time you helped a friend - I admired your beautiful soul from afar.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2020-2025 - Growing Apart, Growing Fonder</div>
+                <p>Even as our paths diverged, my respect and care for you only deepened. Through all these years, you've remained a constant source of inspiration in my heart.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2025 - Today</div>
+                <p>Here I am, 8 years later, still believing that you deserve to know how wonderful you are and how much joy you bring to this world. Happy 20th Birthday, Meghana! 🎉</p>
+            </div>
+        </div>
+
+        <div class="photo-gallery">
+            <div class="gallery-title">🌸 Memories I Treasure 🌸</div>
+            <p style="color: white; margin-bottom: 30px; font-size: 1.1rem;">Though we may not have photos together, I treasure every shared moment...</p>
+            
+            <div class="photo-placeholder">
+                <div class="photo-text">🏖️<br>Vizag<br>Trip</div>
+            </div>
+            
+            <div class="photo-placeholder">
+                <div class="photo-text">😊<br>Your Beautiful<br>Smile</div>
+            </div>
+            
+            <div class="photo-placeholder">
+                <div class="photo-text">📞<br>Audio<br>Calls</div>
+            </div>
+            
+            <div class="photo-placeholder">
+                <div class="photo-text">🌟<br>Special<br>Moments</div>
+            </div>
+        </div>
+
+        <div class="music-section">
+            <div class="music-title">🎵 A Song for Your Special Day 🎵</div>
+            <div>
+                <span class="music-note">♪</span>
+                <span class="music-note">♫</span>
+                <span class="music-note">♪</span>
+            </div>
+            <p style="margin: 20px 0; font-size: 1.2rem; color: #333; font-style: italic;">
+                "Happy birthday to the girl who makes every day brighter,<br>
+                May your dreams soar higher and your heart grow lighter,<br>
+                Nineteen candles shine today, but none as bright as you,<br>
+                Here's to happiness and love in everything you do!"
+            </p>
+            <div>
+                <span class="music-note">♫</span>
+                <span class="music-note">♪</span>
+                <span class="music-note">♫</span>
+            </div>
+        </div>
+
+        <div class="wishes-section">
+            <h2 class="wishes-title">Birthday Wishes for You 🎁</h2>
+            
+            <div class="wish-item">
+                <strong>🌟 May your dreams take flight</strong> and carry you to places more beautiful than you've ever imagined.
+            </div>
+            
+            <div class="wish-item">
+                <strong>🌸 May every day bring you reasons to smile</strong> and moments that make your heart happy.
+            </div>
+            
+            <div class="wish-item">
+                <strong>💫 May you always find strength in challenges</strong> and see opportunities in every new dawn.
+            </div>
+            
+            <div class="wish-item">
+                <strong>🎈 May love surround you</strong> from family, friends, and all those who cherish you.
+            </div>
+            
+            <div class="wish-item">
+                <strong>🌈 May this new chapter</strong> be your most beautiful and fulfilling one yet.
+            </div>
+        </div>
+
+        <div class="footer-message">
+            <p style="font-size: 1.3rem; color: #444; line-height: 1.6; font-family: 'Poppins', sans-serif;">
+                Wishing you the happiest of birthdays, Meghana. 
+                <br><br>
+                May your special day be as wonderful as the joy you bring to others.
+                <br><br>
+                <span style="color: #666; font-style: italic;">
+                    With warmest wishes and heartfelt respect 💝
+                </span>
+            </p>
+            <div class="signature">~ Ashok</div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive sparkles on click
+        document.addEventListener('click', function(e) {
+            createSparkle(e.clientX, e.clientY);
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.fontSize = '1.5rem';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '1000';
+            sparkle.style.animation = 'sparkleClick 1.5s ease-out forwards';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                document.body.removeChild(sparkle);
+            }, 1500);
+        }
+
+        // Add the sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkleClick {
+                0% { 
+                    transform: scale(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+                50% { 
+                    transform: scale(1.2) rotate(180deg); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: scale(0) rotate(360deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.querySelectorAll('.birthday-card, .memory-lane, .photo-gallery, .music-section, .wishes-section').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
